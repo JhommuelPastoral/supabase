@@ -44,7 +44,6 @@ export async function updateSession(request: NextRequest) {
   const path = request.nextUrl.pathname
 
   const isPublic = path === '/' || path.startsWith('/auth') || path.startsWith('/login')
-  console.log("supabaseResponse", supabaseResponse)
   if (!user && !isPublic) {
     const url = request.nextUrl.clone()
     url.pathname = '/'
